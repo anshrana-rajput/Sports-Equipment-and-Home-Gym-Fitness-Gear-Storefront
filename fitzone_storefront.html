@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone | Sports & Home Gym Store</title>
+    <link rel="stylesheet" href="fitness_store.css">
+</head>
+<body>
+
+    <div class="top-bar">Free delivery on orders above ₹1,999 &nbsp;|&nbsp; Easy 7-day returns</div>
+
+    <header id="home">
+        <div class="header-row">
+            <h1>FITZONE</h1>
+            <input type="text" id="search" placeholder="Search for equipment...">
+            <a href="#cart" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#sports">Sports Equipment</a>
+            <a href="#gym">Home Gym</a>
+            <a href="#fitness-tools">Fitness Tools</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#account">My Account</a>
+            <a href="#cart">My Cart</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Train Hard. Play Better.</h2>
+                <p>Sports equipment, home gym gear and fitness accessories
+                   for your active lifestyle.</p>
+                <a class="hero-button" href="#sports">Shop Sports</a>
+                <a class="hero-button second" href="#gym">Shop Home Gym</a>
+            </div>
+            <div class="hero-pics" id="hero-pics"></div>
+        </section>
+
+        <section class="features">
+            <div><h3>Free Delivery</h3><p>On orders above ₹1,999</p></div>
+            <div><h3>Easy Returns</h3><p>7-day return policy</p></div>
+            <div><h3>Secure Payment</h3><p>Safe and trusted checkout</p></div>
+            <div><h3>Genuine Products</h3><p>Quality checked gear</p></div>
+        </section>
+
+        <section id="sports">
+            <h2>Sports Equipment</h2>
+            <p>Equipment for practice, training and your favourite games.</p>
+            <div class="products" id="sports-list"></div>
+            <p class="no-result">No products found.</p>
+        </section>
+
+        <section id="gym">
+            <h2>Home Gym Fitness Gear</h2>
+            <p>Set up a workout space at home with useful training equipment.</p>
+            <div class="products" id="gym-list"></div>
+            <p class="no-result">No products found.</p>
+        </section>
+
+        <section id="fitness-tools">
+            <h2>Fitness Tools & Accessories</h2>
+            <p>Helpful accessories to support your workouts and track your activity.</p>
+            <div class="products" id="tools-list"></div>
+            <p class="no-result">No products found.</p>
+        </section>
+
+        <section id="dashboard">
+            <h2>My Dashboard</h2>
+            <p>A quick summary of your shopping activity.</p>
+            <div class="dashboard">
+                <svg viewBox="0 0 440 280" class="chart" aria-label="Weekly activity chart">
+                    <rect width="440" height="280" rx="12" fill="#1a1a2e"/>
+                    <text x="24" y="38" font-size="18" font-family="Arial" fill="white" font-weight="bold">Weekly Activity</text>
+                    <line x1="40" y1="220" x2="420" y2="220" stroke="#555a7a"/>
+                    <rect x="50" y="160" width="36" height="60" rx="4" fill="#ff7a00"/>
+                    <rect x="110" y="125" width="36" height="95" rx="4" fill="#ff7a00"/>
+                    <rect x="170" y="145" width="36" height="75" rx="4" fill="#ff7a00"/>
+                    <rect x="230" y="90" width="36" height="130" rx="4" fill="#ff7a00"/>
+                    <rect x="290" y="110" width="36" height="110" rx="4" fill="#ff7a00"/>
+                    <rect x="350" y="60" width="36" height="160" rx="4" fill="#ff7a00"/>
+                    <g font-size="12" font-family="Arial" fill="#aaaabb" text-anchor="middle">
+                        <text x="68" y="242">Mon</text><text x="128" y="242">Tue</text><text x="188" y="242">Wed</text>
+                        <text x="248" y="242">Thu</text><text x="308" y="242">Fri</text><text x="368" y="242">Sat</text>
+                    </g>
+                </svg>
+
+                <div class="stats">
+                    <div class="stat-box"><h3 id="dash-items">0</h3><p>Items in cart</p></div>
+                    <div class="stat-box"><h3 id="dash-total">₹0</h3><p>Cart total</p></div>
+                    <div class="stat-box"><h3 id="dash-orders">0</h3><p>Orders placed</p></div>
+                    <div class="stat-box"><h3 id="dash-delivery">Free delivery above ₹1,999</h3><p>Delivery status</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="account">
+            <h2>User Account</h2>
+            <p>Create an account or sign in to the FitZone storefront.</p>
+
+            <div class="forms">
+                <form action="#" method="post">
+                    <h3>Register</h3>
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+
+                    <label for="register-email">Email Address:</label>
+                    <input type="email" id="register-email" name="register-email" placeholder="Enter your email" required>
+
+                    <label for="new-password">Create Password:</label>
+                    <input type="password" id="new-password" name="new-password" placeholder="Create a password" required>
+
+                    <button type="submit">Create Account</button>
+                </form>
+
+                <form action="#" method="post">
+                    <h3>Already a Member? Sign In</h3>
+                    <label for="login-email">Email Address:</label>
+                    <input type="email" id="login-email" name="login-email" placeholder="Enter your email" required>
+
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" name="login-password" placeholder="Enter your password" required>
+
+                    <button type="submit">Sign In</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="cart">
+            <h2>My Shopping Cart</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-body"></tbody>
+                    <tfoot>
+                        <tr><td colspan="3">Subtotal</td><td colspan="2" id="cart-subtotal">₹0</td></tr>
+                        <tr><td colspan="3">Delivery</td><td colspan="2" id="cart-delivery">Free</td></tr>
+                        <tr class="grand"><th colspan="3">Total</th><th colspan="2" id="cart-total">₹0</th></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <p><button type="button" id="checkout-btn">Proceed to Checkout</button></p>
+        </section>
+
+        <section id="about">
+            <h2>About FitZone</h2>
+            <p>FitZone is a student project storefront concept for sports lovers
+               and fitness enthusiasts. It brings sports equipment, home gym gear
+               and workout accessories together in one place.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Send us your questions or feedback.</p>
+
+            <form action="#" method="post">
+                <label for="contact-name">Your Name:</label>
+                <input type="text" id="contact-name" name="contact-name" placeholder="Enter your name" required>
+
+                <label for="contact-email">Email Address:</label>
+                <input type="email" id="contact-email" name="contact-email" placeholder="Enter your email" required>
+
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message"></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="toast"></div>
+
+    <footer>
+        <div class="footer-columns">
+            <div>
+                <h3>FITZONE</h3>
+                <p>Stay Active. Stay Healthy. Stay Fit.</p>
+            </div>
+            <div>
+                <h3>Shop</h3>
+                <a href="#sports">Sports Equipment</a>
+                <a href="#gym">Home Gym</a>
+                <a href="#fitness-tools">Fitness Tools</a>
+            </div>
+            <div>
+                <h3>Help</h3>
+                <a href="#account">My Account</a>
+                <a href="#cart">My Cart</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+        <p>&copy; 2026 FitZone. All Rights Reserved. | <a href="#home">Back to Top</a></p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+/* 1. BASIC PAGE SETTINGS - colors are saved as variables so they are easy to change */
+:root {
+    --dark: #1a1a2e;
+    --accent: #ff7a00;
+    --accent-dark: #e06600;
+    --light: #f5f6fa;
+    --green: #1e8e3e;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 150px;       /* keeps headings visible below the sticky header */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #222222;
+    margin: 0;
+    line-height: 1.5;
+
+    /* BACKGROUND PICTURE - layers from top to bottom:
+       1) a light dark layer so the white boxes stay readable
+       2) a gym photo
+       3) a small dumbbell pattern, shown only if the photo cannot load */
+    background-color: var(--dark);
+    background-image:
+        linear-gradient(rgba(26, 26, 46, 0.55), rgba(26, 26, 46, 0.55)),
+        url("https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1600&q=70"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ff7a00' opacity='0.2'%3E%3Crect x='20' y='56' width='80' height='8'/%3E%3Crect x='14' y='44' width='10' height='32' rx='3'/%3E%3Crect x='96' y='44' width='10' height='32' rx='3'/%3E%3Crect x='4' y='50' width='8' height='20' rx='2'/%3E%3Crect x='108' y='50' width='8' height='20' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, cover, 120px 120px;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center;
+    background-attachment: fixed;    /* the background stays still while the page scrolls */
+}
+
+/* 2. TOP BAR AND HEADER */
+.top-bar {
+    background-color: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 6px;
+    font-size: 14px;
+}
+
+header {
+    background-color: var(--dark);
+    padding: 12px 20px 8px;
+    position: sticky;                /* header stays at the top while scrolling */
+    top: 0;
+    z-index: 10;
+}
+
+.header-row {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    color: var(--accent);
+    margin: 0;
+    letter-spacing: 3px;
+    font-size: 26px;
+}
+
+#search {
+    flex: 1;                         /* search box takes all the free space */
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px;
+}
+
+.cart-link {
+    color: white;
+    text-decoration: none;
+    background-color: var(--accent);
+    padding: 9px 16px;
+    border-radius: 25px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.cart-link:hover {
+    background-color: var(--accent-dark);
+}
+
+/* 3. NAVIGATION LINKS */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    background-color: #33335a;
+    color: var(--accent);
+}
+
+/* 4. SECTIONS - white boxes with space around them */
+section {
+    background-color: white;
+    margin: 25px auto;
+    padding: 25px;
+    max-width: 1100px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: var(--dark);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+}
+
+/* 5. HERO BANNER */
+section.hero {
+    background: linear-gradient(120deg, #1a1a2e, #34346b);
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 45px 40px;
+}
+
+.hero-text {
+    max-width: 450px;
+}
+
+.hero h2 {
+    color: white;
+    font-size: 40px;
+    border: none;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin: 5px 8px 5px 0;
+}
+
+.hero-button:hover {
+    background-color: var(--accent-dark);
+}
+
+.hero-button.second {
+    background-color: transparent;
+    border: 2px solid white;
+    padding: 10px 22px;
+}
+
+.hero-pics {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-pic {
+    width: 130px;
+    height: 130px;
+    background-color: white;
+    border-radius: 50%;
+    overflow: hidden;                /* makes the picture round */
+    border: 4px solid var(--accent);
+    box-sizing: border-box;
+}
+
+.hero-pic img, .hero-pic svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 6. FEATURE STRIP (free delivery, returns ...) */
+section.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    text-align: center;
+}
+
+.features h3 {
+    margin: 0;
+    color: var(--accent);
+}
+
+.features p {
+    margin: 3px 0 0;
+    color: #666666;
+    font-size: 14px;
+}
+
+/* 7. PRODUCT GRID - the number of columns fits the screen width automatically */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.no-result {
+    display: none;                   /* JavaScript shows this when a search has no match */
+    color: #888888;
+}
+
+/* 8. PRODUCT CARDS */
+.card {
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.card-img {
+    position: relative;              /* lets the discount badge sit on the picture */
+    height: 190px;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;               /* photo fills the box without stretching */
+    display: block;
+}
+
+.card-img svg {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    display: block;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #d32f2f;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.desc {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #666666;
+    flex-grow: 1;                    /* pushes rating, price and button to the bottom */
+}
+
+.rating {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #666666;
+}
+
+.stars {
+    color: #f5a623;
+    font-size: 15px;
+}
+
+.price-row {
+    margin: 0 0 12px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.old-price {
+    color: #888888;
+    text-decoration: line-through;
+    font-size: 14px;
+    margin-left: 6px;
+}
+
+/* 9. BUTTONS */
+button {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--accent-dark);
+}
+
+.card-body button {
+    width: 100%;
+}
+
+/* 10. DASHBOARD - chart on the left, number boxes on the right */
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.chart {
+    width: 100%;
+    max-width: 440px;
+}
+
+.stats {
+    flex: 1;
+    min-width: 260px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.stat-box {
+    background-color: var(--light);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.stat-box h3 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--dark);
+}
+
+.stat-box p {
+    margin: 3px 0 0;
+    color: #666666;
+    font-size: 14px;
+}
+
+/* 11. FORMS */
+.forms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.forms form {
+    flex: 1;
+    min-width: 260px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+}
+
+form button {
+    display: block;
+    margin-top: 18px;
+}
+
+/* 12. CART TABLE */
+.table-wrap {
+    overflow-x: auto;                /* table scrolls sideways on small screens */
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+}
+
+thead th {
+    background-color: var(--dark);
+    color: white;
+}
+
+tfoot .grand th {
+    font-size: 18px;
+    color: var(--green);
+}
+
+.qty-btn {
+    padding: 2px 10px;
+    background-color: var(--dark);
+}
+
+.remove-btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    background-color: #c0392b;
+}
+
+/* 13. POP-UP MESSAGE (shown by JavaScript) */
+#toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    display: none;
+    z-index: 20;
+}
+
+/* 14. FOOTER */
+footer {
+    background-color: var(--dark);
+    color: #cccccc;
+    padding: 30px 20px 15px;
+    text-align: center;
+}
+
+.footer-columns {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    text-align: left;
+}
+
+.footer-columns h3 {
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.footer-columns a {
+    display: block;
+    color: #cccccc;
+    text-decoration: none;
+    margin-bottom: 6px;
+}
+
+.footer-columns a:hover {
+    color: var(--accent);
+}
+
+footer a {
+    color: var(--accent);
+}
+
+/* 15. MOBILE SCREENS */
+@media (max-width: 700px) {
+    .header-row {
+        flex-wrap: wrap;
+    }
+
+    #search {
+        order: 3;                    /* search box moves to its own row */
+        flex-basis: 100%;
+    }
+
+    header {
+        position: static;
+    }
+
+    section.hero {
+        padding: 30px 20px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero-pic {
+        width: 90px;
+        height: 90px;
+    }
+}
